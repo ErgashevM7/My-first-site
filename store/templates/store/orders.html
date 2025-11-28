@@ -1,0 +1,23 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<h2>Buyurtmalarim</h2>
+<table class="table">
+  <thead>
+    <tr><th>#</th><th>Mahsulot</th><th>Manzil</th><th>Telefon</th><th>Sana</th><th>Holat</th></tr>
+  </thead>
+  <tbody>
+    {% for o in orders %}
+    <tr>
+      <td>{{ forloop.counter }}</td>
+      <td>{{ o.product.title }}</td>
+      <td>{{ o.address }}</td>
+      <td>{{ o.phone }}</td>
+      <td>{{ o.created_at }}</td>
+      <td>{% if o.accepted %}Qabul qilindi{% else %}Kutilmoqda{% endif %}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="6">Buyurtmalaringiz topilmadi.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
